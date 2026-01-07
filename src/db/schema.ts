@@ -25,6 +25,7 @@ export const posts = pgTable('posts', {
   caption: text('caption').notNull(),
   postDate: timestamp('post_date').notNull(),
   imageUrls: text('image_urls').array().notNull().default([]),
+  approverId: integer('approver_id').references(() => users.id), // New field for approver
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
@@ -63,4 +64,20 @@ export const clientsRelations = relations(clients, ({ one, many }) => ({
     references: [users.id],
   }),
   // Potentially many profiles per client, or many posts per client if that's the model
+}));
+
+export const accessRequests = pgTable('access_requests', {
+  id: serial('id').primaryKey(),
+  userId: integer('user_id').references(() => users.id).notNull(),
+  requestedRole: varchar('requested_role', { length: 50 }).notNull(), // e.g., 'admin', 'editor'
+  status: varchar('status', { length: 50 }).notNull().default('pending'), // 'pending', 'approved', 'rejected'
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(), // For tracking status changes
+});
+
+export const accessRequestsRelations = relations(accessRequests, ({ one }) => ({
+  user: one(users, {
+    fields: [accessRequests.userId],
+    references: [users.id],
+  }),
 }));

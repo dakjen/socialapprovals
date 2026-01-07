@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
-import { posts, profiles } from '@/db/schema'; // Import profiles table
+import { posts, profiles, users } from '@/db/schema'; // Import profiles table and users
 import { eq } from 'drizzle-orm';
 import { put } from '@vercel/blob';
 
@@ -32,17 +32,12 @@ export async function GET() {
 export async function POST(req: Request) {
   console.log('API /api/posts POST handler started');
   try {
-    const formData = await req.formData();
-    console.log('API /api/posts received formData');
-    const profileId = formData.get('profileId')?.toString();
-    const caption = formData.get('caption')?.toString();
-    const date = formData.get('date')?.toString();
-    const imageFiles = formData.getAll('images') as File[];
-    const imageUrls: string[] = [];
+    const { profileId, caption, date, approverId, imageUrls } = await req.json();
+    console.log('API /api/posts received JSON payload:', { profileId, caption, date, approverId, imageUrls });
 
-    if (!profileId || !caption || !date) {
+    if (!profileId || !caption || !date || !approverId || !imageUrls) {
       console.error('API /api/posts missing required fields');
-      return NextResponse.json({ error: 'Missing required fields: profileId, caption, date' }, { status: 400 });
+      return NextResponse.json({ error: 'Missing required fields: profileId, caption, date, approverId, imageUrls' }, { status: 400 });
     }
 
     // Verify if profileId exists
@@ -52,21 +47,19 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Social media profile not found' }, { status: 404 });
     }
 
-    // Upload images to Vercel Blob
-    for (const imageFile of imageFiles) {
-      const blob = await put(imageFile.name, imageFile, {
-        access: 'public',
-        addRandomSuffix: true,
-      });
-      imageUrls.push(blob.url);
+    // Verify if approverId exists
+    const existingApprover = await db.select().from(users).where(eq(users.id, parseInt(approverId))).limit(1);
+    if (existingApprover.length === 0) {
+      console.error('API /api/posts approver not found');
+      return NextResponse.json({ error: 'Approver not found' }, { status: 404 });
     }
-    console.log('API /api/posts successfully uploaded images:', imageUrls);
 
     const newPost = await db.insert(posts).values({
       profileId: parseInt(profileId),
       caption,
       postDate: new Date(date),
       imageUrls: imageUrls,
+      approverId: parseInt(approverId), // Store the approverId
     }).returning();
     console.log('API /api/posts successfully inserted new post:', newPost[0]);
 

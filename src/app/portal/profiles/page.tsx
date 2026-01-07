@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { useCurrentUser } from '../../../contexts/CurrentUserContext'; // Import useCurrentUser
 
 interface User {
   id: number;
@@ -30,6 +31,7 @@ interface Client {
 }
 
 const ProfileManagementPage = () => {
+  const { user: currentUser, loading: currentUserLoading } = useCurrentUser(); // Get current user
   const [profiles, setProfiles] = useState<SocialProfile[]>([]);
   const [clients, setClients] = useState<Client[]>([]); // State for fetched clients
   const [newProfile, setNewProfile] = useState({ platform: '', username: '' });
@@ -196,8 +198,13 @@ const ProfileManagementPage = () => {
     }
   };
 
-  if (loadingProfiles || loadingClients) {
+  if (loadingProfiles || loadingClients || currentUserLoading) {
     return <div className="text-center py-8">Loading data...</div>;
+  }
+
+  // Access Control: Only admins and approvers can view this page
+  if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'approver')) {
+    return <div className="text-center py-8 text-red-500">Access Denied: You must be an administrator or approver to view this page.</div>;
   }
 
   return (

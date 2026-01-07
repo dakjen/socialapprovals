@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { useCurrentUser } from '../../../contexts/CurrentUserContext'; // Import useCurrentUser
 
 interface User {
   id: number;
@@ -10,9 +11,23 @@ interface User {
   createdAt: string;
 }
 
+// Define interface for Access Request
+interface AccessRequest {
+  id: number;
+  userId: number;
+  userName: string; // From join with users table
+  userEmail: string; // From join with users table
+  requestedRole: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 const UserManagementPage = () => {
+  const { user: currentUser, loading: currentUserLoading, refetchUser } = useCurrentUser(); // Get current user and refetchUser
   const [users, setUsers] = useState<User[]>([]);
-  const [newUser, setNewUser] = useState({ name: '', email: '', password: '', role: 'user' }); // Added role
+  const [accessRequests, setAccessRequests] = useState<AccessRequest[]>([]); // New state for access requests
+  const [newUser, setNewUser] = useState({ name: '', email: '', password: '', role: 'user' });
   const [loading, setLoading] = useState(true);
   const [addingUser, setAddingUser] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,9 +49,32 @@ const UserManagementPage = () => {
     }
   }, []);
 
+  const fetchAccessRequests = useCallback(async () => {
+    if (!currentUser || currentUser.role !== 'admin') { // Only fetch if admin
+      return;
+    }
+    setError(null);
+    try {
+      const response = await fetch('/api/access-requests');
+      if (!response.ok) {
+        throw new Error('Failed to fetch access requests');
+      }
+      const data = await response.json();
+      setAccessRequests(data.requests);
+    } catch (err: any) {
+      setError(err.message);
+    }
+  }, [currentUser]); // Depend on currentUser to re-fetch when it loads
+
   useEffect(() => {
     fetchUsers();
   }, [fetchUsers]);
+
+  useEffect(() => {
+    if (!currentUserLoading && currentUser && currentUser.role === 'admin') {
+      fetchAccessRequests();
+    }
+  }, [currentUser, currentUserLoading, fetchAccessRequests]);
 
   const handleAddUser = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -122,16 +160,115 @@ const UserManagementPage = () => {
     }
   };
 
-  if (loading) {
-    return <div className="text-center py-8">Loading users...</div>;
+  const handleApproveRequest = async (requestId: number, userId: number, newRole: string) => {
+    setError(null);
+    try {
+      const response = await fetch('/api/access-requests', {
+        method: 'PUT', // Assuming a PUT or PATCH endpoint for updating request status
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ requestId, userId, newRole, status: 'approved' }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to approve request');
+      }
+
+      alert(`Request ${requestId} approved! User ${userId} role changed to ${newRole}.`);
+      await fetchAccessRequests(); // Re-fetch requests
+      await fetchUsers(); // Re-fetch users to show updated role
+      refetchUser(); // Re-fetch current user's role in case it was changed
+    } catch (err: any) {
+      setError(err.message);
+    }
+  };
+
+  const handleRejectRequest = async (requestId: number) => {
+    setError(null);
+    try {
+      const response = await fetch('/api/access-requests', {
+        method: 'PUT', // Assuming a PUT or PATCH endpoint for updating request status
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ requestId, status: 'rejected' }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to reject request');
+      }
+
+      alert(`Request ${requestId} rejected.`);
+      await fetchAccessRequests(); // Re-fetch requests
+    } catch (err: any) {
+      setError(err.message);
+    }
+  };
+
+
+  if (loading || currentUserLoading) {
+    return <div className="text-center py-8">Loading...</div>;
   }
+  // If not admin, maybe show a message or redirect
+  if (!currentUser || currentUser.role !== 'admin') {
+    return <div className="text-center py-8 text-red-500">Access Denied: You must be an administrator to view this page.</div>;
+  }
+
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-8">User Management</h1>
+      <h1 className="text-2xl font-bold mb-8 text-[#000000]">User Management</h1>
 
+      {/* User Requests Section */}
+      {currentUser.role === 'admin' && (
+        <div className="mb-8 p-4 bg-gray-100 rounded-lg shadow-md">
+          <h2 className="text-xl font-bold mb-4 text-[#000000]">User Access Requests</h2>
+          {accessRequests.length === 0 ? (
+            <p className="text-[#000000]">No pending access requests.</p>
+          ) : (
+            <table className="min-w-full bg-white rounded-lg shadow-sm">
+              <thead>
+                <tr>
+                  <th className="py-2 px-4 border-b text-left text-[#000000]">User</th>
+                  <th className="py-2 px-4 border-b text-left text-[#000000]">Requested Role</th>
+                  <th className="py-2 px-4 border-b text-left text-[#000000]">Requested On</th>
+                  <th className="py-2 px-4 border-b text-left text-[#000000]">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {accessRequests.map((request) => (
+                  <tr key={request.id}>
+                    <td className="py-2 px-4 border-b text-[#000000]">{request.userName} ({request.userEmail})</td>
+                    <td className="py-2 px-4 border-b text-[#000000]">{request.requestedRole}</td>
+                    <td className="py-2 px-4 border-b text-[#000000]">{new Date(request.createdAt).toLocaleDateString()}</td>
+                    <td className="py-2 px-4 border-b">
+                      <button
+                        onClick={() => handleApproveRequest(request.id, request.userId, request.requestedRole)}
+                        className="bg-green-500 hover:bg-green-700 text-white font-bold py-1 px-2 rounded-full text-xs mr-2"
+                      >
+                        Approve
+                      </button>
+                      <button
+                        onClick={() => handleRejectRequest(request.id)}
+                        className="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded-full text-xs"
+                      >
+                        Reject
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+
+      {/* Existing User Management Section */}
       <div className="mb-8">
-        <h2 className="text-xl font-bold mb-4">Add New User</h2>
+        <h2 className="text-xl font-bold mb-4 text-[#000000]">Add New User</h2>
         <form onSubmit={handleAddUser}>
           <div className="flex gap-4 mb-4">
             <input

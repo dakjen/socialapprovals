@@ -4,17 +4,23 @@
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { CurrentUserProvider, useCurrentUser } from '../../contexts/CurrentUserContext'; // Import context
 
-const PortalLayout = ({ children }: { children: React.ReactNode }) => {
+const PortalLayoutContent = ({ children }: { children: React.ReactNode }) => { // Renamed for clarity
   const router = useRouter();
+  const { user, loading, error } = useCurrentUser(); // Use the context
 
   const handleLogout = () => {
     router.push('/login');
   };
 
+  // Determine if sidebar should be greyed out
+  // Grey out if user data is loaded and role is 'user'
+  const isSidebarGreyedOut = !loading && user?.role === 'user';
+
   return (
     <div className="flex h-screen bg-[#b8b8b8]">
-      <div className="w-64 bg-white shadow-md flex flex-col">
+      <div className={`w-64 bg-white shadow-md flex flex-col ${isSidebarGreyedOut ? 'opacity-50 pointer-events-none' : ''}`}> {/* Apply conditional styling */}
         <div className="p-4">
           <h2 className="text-xl font-bold text-[#000000]">Social Media</h2>
         </div>
@@ -60,4 +66,14 @@ const PortalLayout = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
+// Exported component that wraps PortalLayoutContent with CurrentUserProvider
+const PortalLayout = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <CurrentUserProvider>
+      <PortalLayoutContent>{children}</PortalLayoutContent>
+    </CurrentUserProvider>
+  );
+};
+
 export default PortalLayout;
+

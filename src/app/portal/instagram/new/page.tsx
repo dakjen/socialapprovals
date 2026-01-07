@@ -99,7 +99,6 @@ const NewInstagramPostPage = () => {
     setError(null);
     setSuccess(false);
 
-    // Find the currently selected profile
     const currentProfile = socialProfiles.find(p => String(p.id) === selectedProfileId);
     if (!currentProfile) {
       setError('Selected social profile not found.');
@@ -107,18 +106,46 @@ const NewInstagramPostPage = () => {
       return;
     }
 
-    const draftPostData: PostData = {
+    let uploadedImageUrls: string[] = [];
+
+    if (imageFiles.length > 0) {
+      const formData = new FormData();
+      imageFiles.forEach(file => {
+        formData.append('images', file);
+      });
+
+      try {
+        const uploadResponse = await fetch('/api/temp-uploads', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!uploadResponse.ok) {
+          const errorData = await uploadResponse.json();
+          throw new Error(errorData.error || 'Failed to upload images temporarily.');
+        }
+
+        const data = await uploadResponse.json();
+        uploadedImageUrls = data.imageUrls;
+      } catch (uploadError: any) {
+        console.error('Image upload error:', uploadError);
+        setError(uploadError.message);
+        setLoading(false);
+        return;
+      }
+    }
+
+    const draftPostData = {
       profileId: selectedProfileId,
       caption: caption,
       date: date,
-      imagePreviews: imagePreviews,
-      username: currentProfile.username, // Use username from fetched profile
-      profilePicUrl: currentProfile.profilePicUrl, // Use profilePicUrl from fetched profile
+      imageUrls: uploadedImageUrls,
+      username: currentProfile.username,
+      profilePicUrl: currentProfile.profilePicUrl,
     };
 
     sessionStorage.setItem('draftPost', JSON.stringify(draftPostData));
     setLoading(false);
-    // Redirect to the approval page
     router.push('/portal/instagram/approve');
   };
 
@@ -126,15 +153,15 @@ const NewInstagramPostPage = () => {
   const selectedProfileProfilePicUrl = socialProfiles.find(p => String(p.id) === selectedProfileId)?.profilePicUrl || '/default-profile-pic.png';
 
   return (
-    <div className="max-w-7xl mx-auto p-4 md:p-8">
-      <div className="flex flex-col md:flex-row gap-8"> {/* Changed to flex-row for two columns */}
+    <div className="max-w-7xl mx-auto p-4 md:p-8 min-h-screen bg-black">
+      <div className="flex flex-col md:flex-row gap-8 min-h-full"> {/* Changed to flex-row for two columns */}
         {/* Left Column: Post Preview */}
         <div className="md:w-1/2"> {/* Adjusted width for two columns */}
           <PostPreview images={imagePreviews} caption={caption} username={selectedProfileUsername} date={date} profilePicUrl={selectedProfileProfilePicUrl} />
         </div>
 
         {/* Right Column: Form */}
-        <div className="md:w-1/2 bg-[#b8b8b8] p-8 rounded-lg shadow-md"> {/* Adjusted width for two columns */}
+        <div className="md:w-1/2 bg-[#b8b8b8] p-8 rounded-lg shadow-md flex-grow flex-col"> {/* Adjusted width for two columns */}
           <h1 className="text-2xl font-bold mb-8 text-[#000000] text-center">Create New Post</h1>
           {/* Image Upload Box */}
           <div className="relative border-2 border-dashed border-[#000000] rounded-lg p-4 md:p-8 text-center flex flex-col justify-center items-center overflow-hidden w-full max-w-md mx-auto max-h-96 mb-4">

@@ -8,8 +8,7 @@ interface PostData {
   profileId: string;
   caption: string;
   date: string;
-  imageFiles: File[]; // Re-added to fix build error
-  imagePreviews: string[];
+  imageUrls: string[]; // Changed from imagePreviews
   username: string; // To display in preview
   profilePicUrl: string; // Added this line
 }
@@ -62,22 +61,21 @@ const ApprovePostContent = () => {
     setLoading(true);
     setError(null);
 
-    const formData = new FormData();
-    formData.append('profileId', postData.profileId);
-    formData.append('caption', postData.caption);
-    formData.append('date', postData.date);
-    formData.append('approverId', selectedApprover);
-
-    if (postData.imageFiles && postData.imageFiles.length > 0) {
-      postData.imageFiles.forEach((file: any) => {
-        formData.append('images', file);
-      });
-    }
+    const payload = {
+      profileId: postData.profileId,
+      caption: postData.caption,
+      date: postData.date,
+      approverId: selectedApprover,
+      imageUrls: postData.imageUrls, // Send the image URLs
+    };
 
     try {
       const response = await fetch('/api/posts', {
         method: 'POST',
-        body: formData,
+        headers: {
+          'Content-Type': 'application/json', // Change content type to JSON
+        },
+        body: JSON.stringify(payload), // Send payload as JSON
       });
 
       if (!response.ok) {
@@ -105,11 +103,11 @@ const ApprovePostContent = () => {
         {/* Left Column: Post Preview */}
         <div className="md:w-1/2">
           <PostPreview
-            images={postData.imagePreviews}
+            images={postData.imageUrls} // Changed from postData.imagePreviews
             caption={postData.caption}
             username={postData.username}
             date={postData.date}
-            profilePicUrl={postData.profilePicUrl} // Added this line
+            profilePicUrl={postData.profilePicUrl}
           />
         </div>
 
