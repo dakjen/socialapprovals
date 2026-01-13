@@ -72,3 +72,27 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Failed to create social media profile' }, { status: 500 });
   }
 }
+
+// DELETE a social media profile
+export async function DELETE(req: Request) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get('id');
+
+    if (!id) {
+      return NextResponse.json({ error: 'Profile ID is required' }, { status: 400 });
+    }
+
+    const deletedProfiles = await db.delete(profiles).where(eq(profiles.id, parseInt(id))).returning();
+
+    if (deletedProfiles.length === 0) {
+      return NextResponse.json({ error: 'Profile not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({ message: 'Profile deleted successfully' }, { status: 200 });
+  } catch (error) {
+    console.error('Error deleting social media profile:', error);
+    return NextResponse.json({ error: 'Failed to delete social media profile' }, { status: 500 });
+  }
+}
+

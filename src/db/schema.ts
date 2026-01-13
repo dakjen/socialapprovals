@@ -1,12 +1,14 @@
-import { pgTable, serial, text, varchar, timestamp, integer } from 'drizzle-orm/pg-core';
+import { pgTable, serial, text, varchar, timestamp, integer, pgEnum } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm'; // Import relations
+
+export const roleEnum = pgEnum('role', ['user', 'approver', 'admin', 'superadmin']);
 
 export const users = pgTable('users', {
   id: serial('id').primaryKey(),
-  name: varchar('name', { length: 256 }).notNull().unique(),
-  email: varchar('email', { length: 256 }).unique(),
-  passwordHash: text('password_hash'), // Made nullable to avoid data loss on push
-  role: varchar('role', { length: 50 }).default('user').notNull(),
+  name: varchar('name', { length: 256 }).notNull(),
+  email: varchar('email', { length: 256 }).unique().notNull(),
+  passwordHash: text('password_hash').notNull(),
+  role: roleEnum('role').default('user').notNull(),
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 
@@ -26,6 +28,7 @@ export const posts = pgTable('posts', {
   postDate: timestamp('post_date').notNull(),
   imageUrls: text('image_urls').array().notNull().default([]),
   approverId: integer('approver_id').references(() => users.id), // New field for approver
+  status: varchar('status', { length: 50 }).notNull().default('draft'), // New field for post status
   createdAt: timestamp('created_at').defaultNow().notNull(),
 });
 

@@ -1,20 +1,384 @@
-[00:00:01.160] Server  LOG     ✓ Ready in 828ms
-[00:00:03.473] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:03.659] Browser LOG     fetchPosts started
-[00:00:03.707] Server  LOG     API /api/posts GET handler started
-[00:00:04.139] Server  LOG     API /api/posts successfully fetched posts: []
-[00:00:04.248] Browser LOG     fetchPosts response: {}
-[00:00:04.248] Browser LOG     fetchPosts data: {"posts":[]}
-[00:00:04.248] Browser LOG     fetchPosts finished
-[00:01:19.791] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:03:39.637] Server  LOG     ✓ Compiled in 3ms
-[00:05:47.216] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:05:47.353] Server  LOG     API /api/posts GET handler started
-[00:05:47.359] Browser LOG     fetchPosts started
-[00:05:47.580] Server  LOG     API /api/posts successfully fetched posts: []
-[00:05:47.685] Browser LOG     fetchPosts response: {}
-[00:05:47.685] Browser LOG     fetchPosts data: {"posts":[]}
-[00:05:47.685] Browser LOG     fetchPosts finished
-[00:16:11.281] Server  LOG     ✓ Compiled in 99ms
-[00:32:24.338] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:37:09.774] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:01.466] Server  WARN    ⚠ Turbopack's filesystem cache has been deleted because we previously detected an internal error in Turbopack. Builds or page loads may be slower as a result.
+[00:00:01.693] Server  LOG     ✓ Ready in 1368ms
+[00:00:05.300] Server  LOG     ○ Compiling /portal/users ...
+[00:00:05.575] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:00:05.736] Server  ERROR   ⨯ Error: [next-auth]: `useSession` must be wrapped in a <SessionProvider />
+[00:00:05.904] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:05.994] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:06.133] Browser ERROR   uncaughtError: Error: [next-auth]: `useSession` must be wrapped in a <SessionProvider />
+[00:00:15.856] Server  ERROR   ⨯ Error: [next-auth]: `useSession` must be wrapped in a <SessionProvider />
+[00:00:16.079] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:16.214] Browser ERROR   uncaughtError: Error: [next-auth]: `useSession` must be wrapped in a <SessionProvider />
+[00:00:33.609] Browser ERROR   uncaughtError: Error: [next-auth]: `useSession` must be wrapped in a <SessionProvider />
+[00:00:37.617] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:05.568] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:07.958] Server  LOG     API /api/posts GET handler started
+[00:01:07.960] Browser LOG     fetchPosts started
+[00:01:07.960] Browser LOG     fetchPosts started
+[00:01:08.291] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:01:08.313] Server  LOG     API /api/posts GET handler started
+[00:01:08.402] Browser LOG     fetchPosts response: {}
+[00:01:08.402] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:01:08.402] Browser LOG     fetchPosts finished
+[00:01:08.625] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:01:08.729] Browser LOG     fetchPosts response: {}
+[00:01:08.729] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:01:08.729] Browser LOG     fetchPosts finished
+[00:01:10.793] Browser ERROR   uncaughtError: Error: [next-auth]: `useSession` must be wrapped in a <SessionProvider />
+[00:01:31.976] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:32.016] Server  LOG     API /api/posts GET handler started
+[00:01:32.105] Browser LOG     fetchPosts started
+[00:01:34.854] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:01:34.963] Browser LOG     fetchPosts response: {}
+[00:01:34.964] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:01:34.964] Browser LOG     fetchPosts finished
+[00:03:46.341] Browser ERROR   uncaughtError: Error: [next-auth]: `useSession` must be wrapped in a <SessionProvider />
+[00:04:52.812] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:04:52.816] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:04:52.859] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:04:52.859] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:04:52.992] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:04:53.102] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:04:53.102] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:04:53.190] Server  LOG     ✓ Compiled in 0ms
+[00:04:53.321] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:53.436] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:04:54.538] Server  WARN    [next-auth][warn][NEXTAUTH_URL] "\nhttps://next-auth.js.org/warnings#nextauth_url"
+[00:04:54.538] Server  WARN    [next-auth][warn][NO_SECRET] "\nhttps://next-auth.js.org/warnings#no_secret"
+[00:04:54.543] Server  ERROR   [next-auth][error][JWT_SESSION_ERROR] "\nhttps://next-auth.js.org/errors#jwt_session_error" "decryption operation failed" {}
+[00:05:05.229] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:05:09.588] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:06:19.526] Server  LOG     ✓ Compiled in 120ms
+[00:06:19.576] Browser LOG     currentUser {"email":"djennifer@pccnetwork.net","id":"4","name":"Dakotah","role":"approver"}
+[00:06:19.576] Browser LOG     currentUser {"email":"djennifer@pccnetwork.net","id":"4","name":"Dakotah","role":"approver"}
+[00:06:19.576] Browser LOG     currentUser {"email":"djennifer@pccnetwork.net","id":"4","name":"Dakotah","role":"approver"}
+[00:06:19.576] Browser LOG     currentUser {"email":"djennifer@pccnetwork.net","id":"4","name":"Dakotah","role":"approver"}
+[00:06:19.586] Browser LOG     currentUser undefined
+[00:06:19.586] Browser LOG     currentUser undefined
+[00:06:19.586] Browser LOG     currentUser undefined
+[00:06:19.586] Browser LOG     currentUser undefined
+[00:06:21.300] Browser LOG     currentUser undefined
+[00:06:21.300] Browser LOG     currentUser undefined
+[00:06:21.333] Browser LOG     currentUser {"email":"djennifer@pccnetwork.net","id":"4","name":"Dakotah","role":"approver"}
+[00:06:21.333] Browser LOG     currentUser {"email":"djennifer@pccnetwork.net","id":"4","name":"Dakotah","role":"approver"}
+[00:06:39.139] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:06:39.200] Server  LOG     API /api/posts GET handler started
+[00:06:39.279] Browser LOG     fetchPosts started
+[00:06:39.279] Browser LOG     fetchPosts started
+[00:06:39.923] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:06:39.942] Server  LOG     API /api/posts GET handler started
+[00:06:40.032] Browser LOG     fetchPosts response: {}
+[00:06:40.032] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:06:40.032] Browser LOG     fetchPosts finished
+[00:06:40.039] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:06:40.146] Browser LOG     fetchPosts response: {}
+[00:06:40.146] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:06:40.146] Browser LOG     fetchPosts finished
+[00:06:48.102] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:06:48.221] Browser LOG     currentUser undefined
+[00:06:48.221] Browser LOG     currentUser undefined
+[00:06:48.387] Browser LOG     currentUser undefined
+[00:06:48.387] Browser LOG     currentUser undefined
+[00:06:48.500] Browser LOG     currentUser undefined
+[00:06:48.500] Browser LOG     currentUser undefined
+[00:07:32.129] Server  LOG     ✓ Compiled in 96ms
+[00:07:55.742] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:07:56.016] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:08:31.979] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:10:14.818] Server  LOG     ✓ Compiled in 220ms
+[00:10:24.326] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:10:24.750] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:10:25.806] Server  LOG     ✓ Compiled in 77ms
+[00:10:25.902] Browser ERROR   uncaughtError: ReferenceError: useCurrentUser is not defined
+[00:10:25.904] Browser ERROR   uncaughtError: ReferenceError: useCurrentUser is not defined
+[00:10:49.076] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:10:49.079] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:10:49.097] Server  LOG     ✓ Compiled in 107ms
+[00:10:49.303] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:10:49.619] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:10:49.708] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:11:00.638] Server  LOG     ✓ Compiled in 75ms
+[00:11:12.032] Server  LOG     ✓ Compiled in 44ms
+[00:11:23.259] Server  LOG     ✓ Compiled in 80ms
+[00:11:56.826] Server  LOG     ✓ Compiled in 103ms
+[00:12:39.476] Server  LOG     ✓ Compiled in 46ms
+[00:12:47.850] Server  LOG     ✓ Compiled in 37ms
+[00:12:55.693] Server  LOG     ✓ Compiled in 43ms
+[00:13:02.876] Server  LOG     ✓ Compiled in 61ms
+[00:13:10.679] Server  LOG     ✓ Compiled in 42ms
+[00:14:02.630] Server  LOG     ✓ Compiled in 104ms
+[00:14:29.131] Server  LOG     ✓ Compiled in 100ms
+[00:15:38.834] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:15:39.056] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:15:41.367] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:16:16.837] Server  LOG     ✓ Compiled in 93ms
+[00:17:50.081] Server  LOG     ✓ Compiled in 125ms
+[00:17:59.876] Server  LOG     ✓ Compiled in 49ms
+[00:17:59.926] Browser ERROR   uncaughtError: ReferenceError: useCurrentUser is not defined
+[00:17:59.937] Browser ERROR   uncaughtError: ReferenceError: useCurrentUser is not defined
+[00:18:09.384] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:18:09.392] Server  WARN    ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+[00:18:09.511] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:18:09.513] Server  LOG     ✓ Compiled in 60ms
+[00:18:09.793] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:18:09.912] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:18:17.661] Server  LOG     ✓ Compiled in 64ms
+[00:18:27.137] Server  LOG     ✓ Compiled in 91ms
+[00:18:40.435] Server  LOG     ✓ Compiled in 50ms
+[00:18:50.070] Server  LOG     ✓ Compiled in 72ms
+[00:19:40.340] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:19:50.243] Server  LOG     ✓ Compiled in 78ms
+[00:21:16.893] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:22:05.281] Server  LOG     ✓ Compiled in 99ms
+[00:22:05.309] Browser ERROR   In HTML, whitespace text nodes cannot be a child of <%s>. Make sure you don't have any extra whitespace between tags on each line of your source code.
+This will cause a hydration error.%s tr 
+
+  ...
+    <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+      <LoadingBoundary name="profiles/" loading={null}>
+        <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <InnerLayoutRouter url="/portal/pr..." tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} ...>
+                <SegmentViewNode type="page" pagePath="portal/pro...">
+                  <SegmentTrieNode>
+                  <ClientPageRoot Component={function ProfileManagementPage} serverProvidedParams={{...}}>
+                    <ProfileManagementPage params={Promise} searchParams={Promise}>
+                      <div className="flex flex-...">
+                        <div className="flex-1">
+                          <h1>
+                          <div>
+                          <table className="min-w-full...">
+                            <thead>
+>                             <tr>
+                                <th>
+                                <th>
+                                <th>
+>                               {" "}
+                                ...
+                            ...
+                        ...
+                ...
+              ...
+
+[00:22:12.910] Server  LOG     ✓ Compiled in 79ms
+[00:22:22.305] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:22:22.776] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:23:35.510] Server  LOG     ✓ Compiled in 94ms
+[00:23:37.849] Server  LOG     ✓ Compiled in 76ms
+[00:23:40.226] Server  LOG     ✓ Compiled in 40ms
+[00:24:07.918] Server  LOG     ✓ Compiled in 83ms
+[00:24:28.046] Server  LOG     ✓ Compiled in 83ms
+[00:25:05.096] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:25:05.398] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:25:05.900] Browser ERROR   In HTML, whitespace text nodes cannot be a child of <%s>. Make sure you don't have any extra whitespace between tags on each line of your source code.
+This will cause a hydration error.%s tr 
+
+  ...
+    <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+      <LoadingBoundary name="profiles/" loading={null}>
+        <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <InnerLayoutRouter url="/portal/pr..." tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} ...>
+                <SegmentViewNode type="page" pagePath="portal/pro...">
+                  <SegmentTrieNode>
+                  <ClientPageRoot Component={function ProfileManagementPage} serverProvidedParams={{...}}>
+                    <ProfileManagementPage params={Promise} searchParams={Promise}>
+                      <div className="flex flex-...">
+                        <div className="flex-1">
+                          <h1>
+                          <div>
+                          <table className="min-w-full...">
+                            <thead>
+>                             <tr>
+                                <th>
+                                <th>
+                                <th>
+>                               {" "}
+                                ...
+                            ...
+                        ...
+                ...
+              ...
+
+[00:25:37.655] Server  LOG     ✓ Compiled in 120ms
+[00:25:42.778] Server  LOG     ✓ Compiled in 42ms
+[00:25:44.740] Server  LOG     ✓ Compiled in 87ms
+[00:26:35.063] Server  LOG     ✓ Compiled in 72ms
+[00:27:16.361] Server  LOG     ✓ Compiled in 73ms
+[00:27:35.328] Server  LOG     ✓ Compiled in 79ms
+[00:29:19.356] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:29:20.860] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:29:46.120] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:29:47.117] Browser ERROR   In HTML, whitespace text nodes cannot be a child of <%s>. Make sure you don't have any extra whitespace between tags on each line of your source code.
+This will cause a hydration error.%s tr 
+
+  ...
+    <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+      <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+        <LoadingBoundary name="profiles/" loading={null}>
+          <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+            <RedirectBoundary>
+              <RedirectErrorBoundary router={{...}}>
+                <InnerLayoutRouter url="/portal/pr..." tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} ...>
+                  <SegmentViewNode type="page" pagePath="portal/pro...">
+                    <SegmentTrieNode>
+                    <ClientPageRoot Component={function ProfileManagementPage} serverProvidedParams={{...}}>
+                      <ProfileManagementPage params={Promise} searchParams={Promise}>
+                        <div>
+                          <h1>
+                          <div>
+                          <h2>
+                          <table className="min-w-full...">
+                            <thead>
+>                             <tr>
+                                <th>
+                                <th>
+                                <th>
+>                               {" "}
+                                ...
+                            ...
+                  ...
+                ...
+      ...
+
+[00:30:01.944] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:30:02.708] Browser ERROR   In HTML, whitespace text nodes cannot be a child of <%s>. Make sure you don't have any extra whitespace between tags on each line of your source code.
+This will cause a hydration error.%s tr 
+
+  ...
+    <InnerScrollAndFocusHandler segmentPath={[...]} focusAndScrollRef={{apply:false, ...}}>
+      <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+        <LoadingBoundary name="profiles/" loading={null}>
+          <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+            <RedirectBoundary>
+              <RedirectErrorBoundary router={{...}}>
+                <InnerLayoutRouter url="/portal/pr..." tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} ...>
+                  <SegmentViewNode type="page" pagePath="portal/pro...">
+                    <SegmentTrieNode>
+                    <ClientPageRoot Component={function ProfileManagementPage} serverProvidedParams={{...}}>
+                      <ProfileManagementPage params={Promise} searchParams={Promise}>
+                        <div>
+                          <h1>
+                          <div>
+                          <h2>
+                          <table className="min-w-full...">
+                            <thead>
+>                             <tr>
+                                <th>
+                                <th>
+                                <th>
+>                               {" "}
+                                ...
+                            ...
+                  ...
+                ...
+      ...
+
+[00:30:39.710] Server  LOG     ✓ Compiled in 82ms
+[00:30:49.936] Server  LOG     ✓ Compiled in 119ms
+[00:34:35.289] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:34:37.227] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:34:57.902] Server  LOG     ✓ Compiled in 120ms
+[00:35:32.318] Server  LOG     ✓ Compiled in 82ms
+[00:35:43.511] Server  LOG     ✓ Compiled in 70ms
+[00:38:00.919] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:38:01.299] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:39:15.296] Server  LOG     ✓ Compiled in 97ms
+[00:39:19.492] Server  LOG     ✓ Compiled in 79ms
+[00:40:30.821] Server  LOG     ✓ Compiled in 123ms
+[00:40:36.597] Server  LOG     ✓ Compiled in 78ms
+[00:40:37.739] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:40:38.134] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:40:38.442] Server  WARN    [next-auth][warn][NEXTAUTH_URL] "\nhttps://next-auth.js.org/warnings#nextauth_url"
+[00:40:38.443] Server  WARN    [next-auth][warn][NO_SECRET] "\nhttps://next-auth.js.org/warnings#no_secret"
+[00:40:38.549] Browser ERROR   Error fetching current user: {}
+[00:40:46.406] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:40:46.515] Browser ERROR   Error fetching current user: {}
+[00:40:49.235] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:40:49.388] Browser ERROR   Error fetching current user: {}
+[00:40:49.388] Browser ERROR   Error fetching current user: {}
+[00:40:50.940] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:40:51.090] Server  LOG     Inserted missing platform: Facebook
+[00:40:51.123] Server  LOG     Inserted missing platform: LinkedIn
+[00:40:51.153] Server  LOG     Inserted missing platform: TikTok
+[00:41:16.039] Server  LOG     ✓ Compiled in 98ms
+[00:41:51.470] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:41:51.695] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:41:51.843] Server  WARN    [next-auth][warn][NEXTAUTH_URL] "\nhttps://next-auth.js.org/warnings#nextauth_url"
+[00:41:51.844] Server  WARN    [next-auth][warn][NO_SECRET] "\nhttps://next-auth.js.org/warnings#no_secret"
+[00:41:51.848] Server  ERROR   [next-auth][error][JWT_SESSION_ERROR] "\nhttps://next-auth.js.org/errors#jwt_session_error" "decryption operation failed" {}
+[00:41:51.848] Server  LOG     API /me: Session obtained: null
+[00:41:51.952] Browser ERROR   Error fetching current user: {}
+[00:41:52.592] Server  LOG     ✓ Compiled in 42ms
+[00:41:54.406] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:41:54.444] Server  LOG     API /api/posts GET handler started
+[00:41:54.490] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:41:54.499] Server  LOG     API /api/posts GET handler started
+[00:41:54.549] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:41:54.652] Browser LOG     fetchPosts started
+[00:41:54.652] Browser LOG     fetchPosts started
+[00:41:54.652] Browser LOG     fetchPosts response: {}
+[00:41:54.652] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:41:54.652] Browser LOG     fetchPosts finished
+[00:41:54.652] Browser LOG     fetchPosts response: {}
+[00:41:54.652] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:41:54.652] Browser LOG     fetchPosts finished
+[00:42:01.792] Server  LOG     ✓ Compiled in 77ms
+[00:42:01.868] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:01.868] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:01.869] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:01.869] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:25.145] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:42:25.240] Server  LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:25.562] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:42:25.613] Server  LOG     API /me: Session obtained: null
+[00:42:25.727] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:25.727] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:25.727] Browser ERROR   Error fetching current user: {}
+[00:42:25.727] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:25.727] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:34.727] Server  LOG     API /api/posts GET handler started
+[00:42:34.761] Server  LOG     ✓ Compiled in 42ms
+[00:42:34.810] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:34.810] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:34.810] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:34.810] Browser LOG     PortalLayoutContent: Current user from useCurrentUser: null
+[00:42:34.810] Browser LOG     fetchPosts started
+[00:42:34.810] Browser LOG     fetchPosts started
+[00:42:35.082] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:42:35.090] Server  LOG     API /api/posts GET handler started
+[00:42:35.119] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:42:35.235] Browser LOG     fetchPosts response: {}
+[00:42:35.235] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:42:35.235] Browser LOG     fetchPosts finished
+[00:42:35.235] Browser LOG     fetchPosts response: {}
+[00:42:35.235] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:42:35.235] Browser LOG     fetchPosts finished
+[00:42:46.157] Server  LOG     ✓ Compiled in 52ms
+[00:43:04.817] Server  LOG     API /api/posts GET handler started
+[00:43:04.860] Server  LOG     ✓ Compiled in 37ms
+[00:43:04.894] Browser LOG     fetchPosts started
+[00:43:04.894] Browser LOG     fetchPosts started
+[00:43:05.191] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:43:05.203] Server  LOG     API /api/posts GET handler started
+[00:43:05.231] Server  LOG     API /api/posts successfully fetched posts: [{...}]
+[00:43:05.337] Browser LOG     fetchPosts response: {}
+[00:43:05.337] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:43:05.337] Browser LOG     fetchPosts finished
+[00:43:05.337] Browser LOG     fetchPosts response: {}
+[00:43:05.337] Browser LOG     fetchPosts data: {"posts":[{"caption":"caption!!!","date":"2026-01-23T00:00:00.000Z","id":7,"imageUrls":["https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_1825-pEwfW5LuGmW1SapAdaemw3PULSJJVo.jpeg","https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/IMG_5213-X4Sb73oKQJXb8yp2snCv3u6UUbNVP0.JPEG"],"profile":{"profilePicUrl":"https://bzo6lzn9dxbevyk7.public.blob.vercel-storage.com/ginamerritt-headshot-small-e3R9XM2WTxDLewU085rwPoJnlxK6nY.png","username":"drginamerritt"}}]}
+[00:43:05.337] Browser LOG     fetchPosts finished
+[00:43:09.758] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:43:10.158] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:43:10.345] Server  WARN    [next-auth][warn][NEXTAUTH_URL] "\nhttps://next-auth.js.org/warnings#nextauth_url"
+[00:43:10.345] Server  WARN    [next-auth][warn][NO_SECRET] "\nhttps://next-auth.js.org/warnings#no_secret"
+[00:43:10.449] Browser ERROR   Error fetching current user: {}
+[00:43:37.310] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:43:37.427] Browser ERROR   Error fetching current user: {}
+[00:43:51.740] Server  WARN    ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+[00:43:51.956] Browser ERROR   Error fetching current user: {}
+[00:43:51.956] Browser ERROR   Error fetching current user: {}
+[00:46:22.827] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:46:22.966] Browser ERROR   Error fetching current user: {}

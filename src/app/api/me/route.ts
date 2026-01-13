@@ -2,13 +2,18 @@ import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { users } from '@/db/schema';
 import { eq } from 'drizzle-orm';
+import { getServerSession } from 'next-auth'; // Import getServerSession
+import { authOptions } from '../auth/[...nextauth]/route'; // Import authOptions
 
 export async function GET(req: Request) {
   try {
-    // In a real application, you would get the user ID from a session token
-    // For demonstration purposes, we'll assume a logged-in user with ID 1
-    // You might integrate with NextAuth.js or a similar solution here
-    const currentUserId = 1; // Placeholder for current logged-in user
+    const session = await getServerSession(authOptions); // Get the session
+
+    if (!session || !session.user || !session.user.id) {
+      return NextResponse.json({ message: 'Not authenticated' }, { status: 401 });
+    }
+
+    const currentUserId = parseInt(session.user.id); // Get the actual user ID from the session
 
     const user = await db.select()
       .from(users)

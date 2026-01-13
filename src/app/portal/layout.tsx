@@ -31,25 +31,56 @@ const PortalLayoutContent = ({ children }: { children: React.ReactNode }) => { /
                 Instagram
               </li>
             </Link>
+            <Link href="/portal/facebook">
+              <li className="p-4 hover:bg-[#b8b8b8] cursor-pointer text-[#000000]">
+                Facebook
+              </li>
+            </Link>
+            <Link href="/portal/linkedin">
+              <li className="p-4 hover:bg-[#b8b8b8] cursor-pointer text-[#000000]">
+                LinkedIn
+              </li>
+            </Link>
+            <Link href="/portal/tiktok">
+              <li className="p-4 hover:bg-[#b8b8b8] cursor-pointer text-[#000000]">
+                TikTok
+              </li>
+            </Link>
           </ul>
         </nav>
         <div className="p-4">
-          <h2 className="text-xl font-bold text-[#000000]">Settings</h2>
+          <h2 className="text-xl font-bold text-[#000000]">Pending Posts</h2>
         </div>
         <nav>
           <ul>
-            <Link href="/portal/users">
+            <Link href="/portal/approvals">
               <li className="p-4 hover:bg-[#b8b8b8] cursor-pointer text-[#000000]">
-                User Management
-              </li>
-            </Link>
-            <Link href="/portal/profiles">
-              <li className="p-4 hover:bg-[#b8b8b8] cursor-pointer text-[#000000]">
-                Profiles
+                Approvals
               </li>
             </Link>
           </ul>
         </nav>
+        {(user?.role === 'admin' || user?.role === 'superadmin') && (
+          <>
+            <div className="p-4">
+              <h2 className="text-xl font-bold text-[#000000]">Settings</h2>
+            </div>
+            <nav>
+              <ul>
+                <Link href="/portal/users">
+                  <li className="p-4 hover:bg-[#b8b8b8] cursor-pointer text-[#000000]">
+                    User Management
+                  </li>
+                </Link>
+                <Link href="/portal/profiles">
+                  <li className="p-4 hover:bg-[#b8b8b8] cursor-pointer text-[#000000]">
+                    Profiles
+                  </li>
+                </Link>
+              </ul>
+            </nav>
+          </>
+        )}
         <div className="p-4 mt-auto">
           <button
             onClick={handleLogout}

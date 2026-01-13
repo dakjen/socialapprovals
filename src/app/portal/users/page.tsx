@@ -213,8 +213,8 @@ const UserManagementPage = () => {
     return <div className="text-center py-8">Loading...</div>;
   }
   // If not admin, maybe show a message or redirect
-  if (!currentUser || currentUser.role !== 'admin') {
-    return <div className="text-center py-8 text-red-500">Access Denied: You must be an administrator to view this page.</div>;
+  if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'superadmin')) {
+    return <div className="text-center py-8 text-red-500">Access Denied: You must be an administrator or superadministrator to view this page.</div>;
   }
 
 
@@ -300,6 +300,9 @@ const UserManagementPage = () => {
               <option value="user">User</option>
               <option value="approver">Approver</option>
               <option value="admin">Admin</option>
+              {currentUser.role === 'superadmin' && (
+                <option value="superadmin">Superadmin</option>
+              )}
             </select>
             <button
               type="submit"
@@ -338,6 +341,9 @@ const UserManagementPage = () => {
                   <option value="user">User</option>
                   <option value="approver">Approver</option>
                   <option value="admin">Admin</option>
+                  {currentUser.role === 'superadmin' && (
+                    <option value="superadmin">Superadmin</option>
+                  )}
                 </select>
               </td>
               <td className="py-2 px-4 border-b">{new Date(user.createdAt).toLocaleDateString()}</td>

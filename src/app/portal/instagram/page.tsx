@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useSession } from 'next-auth/react';
 import PostPreview from '../PostPreview';
 
 interface Post {
@@ -21,8 +22,9 @@ const InstagramPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
-  // TODO: Fetch user role from an authentication context
-  const userRole = 'admin'; // Hardcoded for now
+  const { data: session } = useSession();
+  const userRole = session?.user?.role; // Get user role from session
+
 
   useEffect(() => {
     const fetchPosts = async () => {

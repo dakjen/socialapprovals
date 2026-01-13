@@ -20,7 +20,16 @@
     "afterFiles": [],
     "fallback": []
   },
-  "dynamicRoutes": [],
+  "dynamicRoutes": [
+    {
+      "page": "/api/auth/[...nextauth]",
+      "regex": "^/api/auth/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPnextauth": "nxtPnextauth"
+      },
+      "namedRegex": "^/api/auth/(?<nxtPnextauth>.+?)(?:/)?$"
+    }
+  ],
   "staticRoutes": [
     {
       "page": "/",
@@ -41,10 +50,28 @@
       "namedRegex": "^/_not\\-found(?:/)?$"
     },
     {
+      "page": "/api/access-requests",
+      "regex": "^/api/access\\-requests(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/access\\-requests(?:/)?$"
+    },
+    {
       "page": "/api/clients",
       "regex": "^/api/clients(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/clients(?:/)?$"
+    },
+    {
+      "page": "/api/me",
+      "regex": "^/api/me(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/me(?:/)?$"
+    },
+    {
+      "page": "/api/platforms",
+      "regex": "^/api/platforms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/platforms(?:/)?$"
     },
     {
       "page": "/api/posts",
@@ -53,10 +80,34 @@
       "namedRegex": "^/api/posts(?:/)?$"
     },
     {
+      "page": "/api/posts/count",
+      "regex": "^/api/posts/count(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/posts/count(?:/)?$"
+    },
+    {
       "page": "/api/profiles",
       "regex": "^/api/profiles(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/profiles(?:/)?$"
+    },
+    {
+      "page": "/api/request-access",
+      "regex": "^/api/request\\-access(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/request\\-access(?:/)?$"
+    },
+    {
+      "page": "/api/temp-uploads",
+      "regex": "^/api/temp\\-uploads(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/temp\\-uploads(?:/)?$"
+    },
+    {
+      "page": "/api/test-auth",
+      "regex": "^/api/test\\-auth(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/test\\-auth(?:/)?$"
     },
     {
       "page": "/api/users",
@@ -83,10 +134,28 @@
       "namedRegex": "^/portal(?:/)?$"
     },
     {
+      "page": "/portal/approvals",
+      "regex": "^/portal/approvals(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/approvals(?:/)?$"
+    },
+    {
+      "page": "/portal/facebook",
+      "regex": "^/portal/facebook(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/facebook(?:/)?$"
+    },
+    {
       "page": "/portal/instagram",
       "regex": "^/portal/instagram(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/portal/instagram(?:/)?$"
+    },
+    {
+      "page": "/portal/instagram/approve",
+      "regex": "^/portal/instagram/approve(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/instagram/approve(?:/)?$"
     },
     {
       "page": "/portal/instagram/new",
@@ -95,10 +164,28 @@
       "namedRegex": "^/portal/instagram/new(?:/)?$"
     },
     {
+      "page": "/portal/linkedin",
+      "regex": "^/portal/linkedin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/linkedin(?:/)?$"
+    },
+    {
       "page": "/portal/profiles",
       "regex": "^/portal/profiles(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/portal/profiles(?:/)?$"
+    },
+    {
+      "page": "/portal/test-auth",
+      "regex": "^/portal/test\\-auth(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/test\\-auth(?:/)?$"
+    },
+    {
+      "page": "/portal/tiktok",
+      "regex": "^/portal/tiktok(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/tiktok(?:/)?$"
     },
     {
       "page": "/portal/users",
