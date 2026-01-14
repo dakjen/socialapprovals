@@ -14,7 +14,6 @@ export const authOptions: AuthOptions = {
         password: { label: "Password", type: "password" }
       },
       async authorize(credentials) {
-        console.log('Authorize function called with credentials:', credentials);
         if (!credentials) {
           return null;
         }
@@ -25,12 +24,10 @@ export const authOptions: AuthOptions = {
           // Fetch user from database
           const foundUsers = await db.select().from(users).where(eq(users.email, email)).limit(1);
           const user = foundUsers[0];
-          console.log('User found in database:', user);
 
           if (user && user.passwordHash) {
             // Compare hashed password
             const isValidPassword = await bcrypt.compare(password, user.passwordHash);
-            console.log('Password validation result:', isValidPassword);
 
             if (isValidPassword) {
               // Return user object (NextAuth.js will store this in the session)
@@ -40,7 +37,6 @@ export const authOptions: AuthOptions = {
                 email: user.email,
                 role: user.role, // Include role in the session
               };
-              console.log('Returning user from authorize:', returnedUser);
               return returnedUser;
             }
           }
@@ -49,7 +45,6 @@ export const authOptions: AuthOptions = {
           return null;
         }
 
-        console.log('Authentication failed, returning null from authorize');
         return null; // If authentication fails
       }
     })
@@ -59,7 +54,6 @@ export const authOptions: AuthOptions = {
   },
   callbacks: {
     async jwt({ token, user }) {
-      // Persist the user ID and role to the token right after signin
       if (user) {
         token.id = user.id;
         token.role = user.role;
@@ -67,7 +61,6 @@ export const authOptions: AuthOptions = {
       return token;
     },
     async session({ session, token }) {
-      // Send properties to the client, like an access_token and user ID from a JWT.
       session.user.id = token.id;
       session.user.role = token.role;
       return session;
@@ -78,7 +71,6 @@ export const authOptions: AuthOptions = {
   },
   secret: process.env.NEXTAUTH_SECRET, // Requires NEXTAUTH_SECRET environment variable
 };
-
 const handler = NextAuth(authOptions);
 
 export { handler as GET, handler as POST };
