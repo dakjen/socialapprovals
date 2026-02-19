@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
-import { profiles, users } from '@/db/schema';
-import { eq } from 'drizzle-orm';
+import { profiles, users, platformEnum } from '@/db/schema';
+import { eq, and } from 'drizzle-orm';
 import { put } from '@vercel/blob'; // Import Vercel Blob put function
 
 // GET all social media profiles
@@ -51,7 +51,11 @@ export async function POST(req: Request) {
 
     // Check if a profile with the same user, platform, and username already exists
     const existingProfile = await db.select().from(profiles).where(
-      eq(profiles.userId, parseInt(userId)) && eq(profiles.platform, platform) && eq(profiles.username, username)
+      and(
+        eq(profiles.userId, parseInt(userId)),
+        eq(profiles.platform, platform as typeof platformEnum.enumValues[number]),
+        eq(profiles.username, username)
+      )
     ).limit(1);
 
     if (existingProfile.length > 0) {
@@ -93,6 +97,60 @@ export async function DELETE(req: Request) {
   } catch (error) {
     console.error('Error deleting social media profile:', error);
     return NextResponse.json({ error: 'Failed to delete social media profile' }, { status: 500 });
+  }
+}
+
+// PUT (update) an existing social media profile
+export async function PUT(req: Request) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get('id');
+
+    if (!id) {
+      return NextResponse.json({ error: 'Profile ID is required for update' }, { status: 400 });
+    }
+
+    if (!req.body) {
+      return NextResponse.json({ error: 'Request body is empty' }, { status: 400 });
+    }
+
+    const formData = await req.formData();
+    const platform = formData.get('platform')?.toString();
+    const username = formData.get('username')?.toString();
+    const profilePicFile = formData.get('profilePic') as File | null;
+    let profilePicUrl: string | undefined = undefined; // Use undefined to not update if not provided
+
+    if (!platform || !username) {
+      return NextResponse.json({ error: 'Missing required fields: platform, username' }, { status: 400 });
+    }
+
+    // Upload new profile picture to Vercel Blob if provided
+    if (profilePicFile) {
+      const blob = await put(profilePicFile.name, profilePicFile, {
+        access: 'public',
+        addRandomSuffix: true,
+      });
+      profilePicUrl = blob.url;
+    }
+
+    const updatedProfile = await db.update(profiles)
+      .set({
+        platform: platform as typeof platformEnum.enumValues[number],
+        username,
+        profilePicUrl: profilePicFile ? profilePicUrl : undefined, // Only update if a new file was provided
+        updatedAt: new Date(), // Assuming updatedAt field exists in schema
+      })
+      .where(eq(profiles.id, parseInt(id)))
+      .returning();
+
+    if (updatedProfile.length === 0) {
+      return NextResponse.json({ error: 'Profile not found or no changes made' }, { status: 404 });
+    }
+
+    return NextResponse.json(updatedProfile[0], { status: 200 });
+  } catch (error) {
+    console.error('Error updating social media profile:', error);
+    return NextResponse.json({ error: 'Failed to update social media profile' }, { status: 500 });
   }
 }
 

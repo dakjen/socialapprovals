@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
-import { posts, profiles } from '@/db/schema'; // Import profiles
+import { posts, profiles, platformEnum } from '@/db/schema'; // Import profiles
 import { eq, and, count } from 'drizzle-orm';
 
 export async function GET(req: Request) {
@@ -8,7 +8,7 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const approverId = searchParams.get('approverId');
     const platform = searchParams.get('platform');
-    const status = 'pending_approval';
+    const status = 'pending';
 
     let conditions = [
       eq(posts.status, status)
@@ -35,7 +35,7 @@ export async function GET(req: Request) {
       .where(and(
         eq(posts.status, status),
         approverId ? eq(posts.approverId, parseInt(approverId)) : undefined,
-        platform ? eq(profiles.platform, platform) : undefined
+        platform ? eq(profiles.platform, platform as typeof platformEnum.enumValues[number]) : undefined
       ));
 
     const postCount = await query;

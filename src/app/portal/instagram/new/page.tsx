@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
-import PostPreview from '../../PostPreview';
+import PostPreview from '../../components/PostPreview';
 
 interface SocialProfile {
   id: number;
@@ -157,7 +157,7 @@ const NewInstagramPostPage = () => {
       <div className="flex flex-col md:flex-row gap-8 min-h-full"> {/* Changed to flex-row for two columns */}
         {/* Left Column: Post Preview */}
         <div className="md:w-1/2"> {/* Adjusted width for two columns */}
-          <PostPreview images={imagePreviews} caption={caption} username={selectedProfileUsername} date={date} profilePicUrl={selectedProfileProfilePicUrl} />
+          <PostPreview images={imagePreviews} caption={caption} username={selectedProfileUsername} date={date} profilePicUrl={selectedProfileProfilePicUrl} platform={'instagram'} />
         </div>
 
         {/* Right Column: Form */}

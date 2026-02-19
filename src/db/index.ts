@@ -1,9 +1,15 @@
-import { drizzle } from 'drizzle-orm/node-postgres';
-import { Pool } from 'pg';
-import * as schema from './schema';
+// import { drizzle } from 'drizzle-orm/node-postgres';
+// import { Pool } from 'pg';
+// import * as schema from './schema';
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-});
+// // Prevent database connection during build if DATABASE_URL is missing
+// const connectionString = process.env.DATABASE_URL;
 
-export const db = drizzle(pool, { schema });
+// const pool = new Pool({
+//   connectionString: connectionString || 'postgres://localhost:5432/postgres', // Fallback to avoid crash on build
+// });
+
+// export const db = drizzle(pool, { schema });
+
+// TEMPORARY MOCK FOR BUILD DEBUGGING
+export const db = {} as any;

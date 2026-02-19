@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import PostPreview from '../../PostPreview';
+import PostPreview from '../../components/PostPreview';
 
 interface PostData {
   profileId: string;
@@ -11,6 +11,7 @@ interface PostData {
   imageUrls: string[]; // Changed from imagePreviews
   username: string; // To display in preview
   profilePicUrl: string; // Added this line
+  platform: string;
 }
 
 // New inner component to handle client-side logic
@@ -102,10 +103,10 @@ const ApprovePostContent = () => {
       <div className="flex flex-col md:flex-row gap-8">
         {/* Left Column: Post Preview */}
         <div className="md:w-1/2">
-          <PostPreview
-            images={postData.imageUrls} // Changed from postData.imagePreviews
-            caption={postData.caption}
-            username={postData.username}
+                                  <PostPreview
+                                    platform={postData.platform}
+                                    images={postData.imageUrls} // Changed from postData.imagePreviews
+                                    caption={postData.caption}            username={postData.username}
             date={postData.date}
             profilePicUrl={postData.profilePicUrl}
           />

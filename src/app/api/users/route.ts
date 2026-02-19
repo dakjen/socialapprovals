@@ -9,7 +9,7 @@ export async function GET() {
   try {
     const allUsers = await db.select().from(users);
     // Do not return passwordHash to the client
-    const safeUsers = allUsers.map(({ passwordHash, ...rest }) => rest);
+    const safeUsers = allUsers.map(({ passwordHash, ...rest }: typeof users.$inferSelect) => rest);
     return NextResponse.json(safeUsers, { status: 200 });
   } catch (error) {
     console.error('Error fetching users:', error);

@@ -1,18 +1,18 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/db';
-import { profiles } from '@/db/schema';
+import { profiles, platformEnum } from '@/db/schema';
 import { inArray } from 'drizzle-orm';
 
 export async function GET() {
   try {
-    const defaultPlatforms = ['Instagram', 'Facebook', 'LinkedIn', 'TikTok'];
+    const defaultPlatforms = ['instagram', 'facebook', 'linkedin', 'tiktok'] as typeof platformEnum.enumValues;
 
     // Check for existing platforms
     const existingProfiles = await db.selectDistinct({
       platform: profiles.platform,
     }).from(profiles).where(inArray(profiles.platform, defaultPlatforms));
 
-    const existingPlatforms = existingProfiles.map(p => p.platform);
+    const existingPlatforms = existingProfiles.map((p: { platform: typeof platformEnum.enumValues[number] }) => p.platform);
     
     // Insert missing platforms
     for (const platform of defaultPlatforms) {
@@ -34,7 +34,7 @@ export async function GET() {
       platform: profiles.platform,
     }).from(profiles);
 
-    const platforms = result.map(p => p.platform).filter(p => p !== null) as string[];
+    const platforms = result.map((p: { platform: typeof platformEnum.enumValues[number] }) => p.platform).filter((p: typeof platformEnum.enumValues[number] | null) => p !== null) as string[];
 
     return NextResponse.json({ platforms });
   } catch (error) {

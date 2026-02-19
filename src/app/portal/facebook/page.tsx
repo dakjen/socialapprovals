@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
-import PostPreview from '../PostPreview';
+import PostPreview from '../components/PostPreview';
 
 interface Post {
   id: number;
@@ -13,6 +13,7 @@ interface Post {
   profile: {
     username: string;
     profilePicUrl?: string | null;
+    platform: string; // Add platform here
   };
 }
 
@@ -131,6 +132,7 @@ const FacebookPage = () => {
               <button onClick={closePostModal} className="text-2xl font-bold">&times;</button>
             </div>
             <PostPreview
+              platform={selectedPost.profile.platform}
               images={selectedPost.imageUrls}
               caption={selectedPost.caption}
               username={selectedPost.profile.username}

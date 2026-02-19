@@ -39,6 +39,9 @@ const ProfileManagementPage = () => {
   const [newClient, setNewClient] = useState({ name: '', company: '', industry: '' }); // State for new client
   const [selectedClientId, setSelectedClientId] = useState(''); // State for selected client in profile form
 
+  const [editingProfile, setEditingProfile] = useState<SocialProfile | null>(null); // State for the profile being edited
+  const [isEditing, setIsEditing] = useState(false); // State to track if editing mode is active
+
   const [loadingProfiles, setLoadingProfiles] = useState(true);
   const [loadingClients, setLoadingClients] = useState(true);
   const [addingProfile, setAddingProfile] = useState(false);
@@ -127,11 +130,16 @@ const ProfileManagementPage = () => {
       return;
     }
 
+    if (!currentUser || !currentUser.id) {
+      setError('User not authenticated.');
+      return;
+    }
+
     setAddingProfile(true);
     setError(null);
     try {
       const formData = new FormData();
-      formData.append('userId', '1'); // TEMPORARY: Hardcode userId to 1 until authentication is implemented
+      formData.append('userId', currentUser.id.toString());
       formData.append('platform', newProfile.platform);
       formData.append('username', newProfile.username);
       formData.append('clientId', selectedClientId); // Send selected client ID
@@ -167,6 +175,11 @@ const ProfileManagementPage = () => {
       return;
     }
 
+    if (!currentUser || !currentUser.id) {
+      setError('User not authenticated.');
+      return;
+    }
+
     setAddingClient(true);
     setError(null);
     try {
@@ -176,7 +189,7 @@ const ProfileManagementPage = () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          userId: 1, // TEMPORARY: Hardcode userId to 1
+          userId: currentUser.id,
           name: newClient.name,
           company: newClient.company,
           industry: newClient.industry,
@@ -218,6 +231,70 @@ const ProfileManagementPage = () => {
     }
   };
 
+  const [editedProfileDetails, setEditedProfileDetails] = useState<SocialProfile | null>(null);
+  const [newEditedProfilePicFile, setNewEditedProfilePicFile] = useState<File | null>(null);
+
+  const handleEditClick = (profile: SocialProfile) => {
+    setEditingProfile(profile);
+    setEditedProfileDetails({ ...profile }); // Initialize with current profile data
+    setIsEditing(true);
+  };
+
+  const handleCancelEdit = () => {
+    setEditingProfile(null);
+    setEditedProfileDetails(null);
+    setNewEditedProfilePicFile(null);
+    setIsEditing(false);
+    setError(null); // Clear any errors
+  };
+
+  const handleEditProfile = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!editedProfileDetails || !editedProfileDetails.id || !currentUser || !currentUser.id) {
+      setError('Invalid profile or user for editing.');
+      return;
+    }
+    if (!editedProfileDetails.platform || !editedProfileDetails.username) {
+      setError('Platform and Username are required.');
+      return;
+    }
+
+    // Prepare form data for update
+    const formData = new FormData();
+    formData.append('platform', editedProfileDetails.platform);
+    formData.append('username', editedProfileDetails.username);
+    // Only append profile pic if a new one is selected
+    if (newEditedProfilePicFile) {
+      formData.append('profilePic', newEditedProfilePicFile);
+    } else if (editedProfileDetails.profilePicUrl) {
+      // If no new file, but there was an existing URL, keep it
+      // This might not be strictly necessary if the API handles non-provided files as "no change"
+      // But it's safer to explicitly send if the API expects it or we want to clear it if it was removed
+      // For now, let's assume if new file not present, existing one is kept on backend.
+      // If the goal was to explicitly *remove* a profile pic, a separate checkbox/action would be needed.
+    }
+
+    setAddingProfile(true); // Using addingProfile for general form submission loading
+    setError(null);
+    try {
+      const response = await fetch(`/api/profiles?id=${editedProfileDetails.id}`, {
+        method: 'PUT',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to update profile');
+      }
+
+      await fetchProfiles(); // Re-fetch profiles to show updated data
+      handleCancelEdit(); // Exit editing mode
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setAddingProfile(false);
+    }
+  };
 
   if (loadingProfiles || loadingClients || currentUserLoading) {
     return <div className="text-center py-8">Loading data...</div>;
@@ -233,6 +310,101 @@ const ProfileManagementPage = () => {
       <h1 className="text-2xl font-bold mb-8">Social Media Profile Management</h1>
 
       <div className="flex flex-col md:flex-row gap-8">
+        {isEditing && editedProfileDetails && (
+          <div className="flex-1 mb-8">
+            <h2 className="text-xl font-bold mb-4">Edit Profile</h2>
+            <form onSubmit={handleEditProfile} className="bg-white p-6 rounded-lg shadow-md">
+              <div className="flex flex-col gap-4 mb-4">
+                <div>
+                  <label className="block text-[#000000] text-sm font-bold mb-2" htmlFor="editClientId">
+                    Client
+                  </label>
+                  <select
+                    id="editClientId"
+                    value={editedProfileDetails.clientId}
+                    onChange={(e) =>
+                      setEditedProfileDetails({ ...editedProfileDetails, clientId: parseInt(e.target.value) })
+                    }
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-dark leading-tight focus:outline-none focus:shadow-outline"
+                    disabled // Cannot change client of an existing profile for now.
+                  >
+                    {clients.map((client) => (
+                      <option key={client.id} value={client.id}>
+                        {client.name} ({client.company})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[#000000] text-sm font-bold mb-2" htmlFor="editPlatform">
+                    Platform
+                  </label>
+                  <select
+                    id="editPlatform"
+                    value={editedProfileDetails.platform}
+                    onChange={(e) =>
+                      setEditedProfileDetails({ ...editedProfileDetails, platform: e.target.value })
+                    }
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-dark leading-tight focus:outline-none focus:shadow-outline"
+                  >
+                    <option value="">Select Platform</option>
+                    <option value="instagram">Instagram</option>
+                    <option value="facebook">Facebook</option>
+                    <option value="linkedin">LinkedIn</option>
+                    <option value="tiktok">TikTok</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[#000000] text-sm font-bold mb-2" htmlFor="editUsername">
+                    Username
+                  </label>
+                  <input
+                    type="text"
+                    id="editUsername"
+                    placeholder="Username"
+                    value={editedProfileDetails.username}
+                    onChange={(e) =>
+                      setEditedProfileDetails({ ...editedProfileDetails, username: e.target.value })
+                    }
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-dark leading-tight focus:outline-none focus:shadow-outline placeholder-gray-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[#000000] text-sm font-bold mb-2" htmlFor="editProfilePic">
+                    Change Profile Picture (Optional)
+                  </label>
+                  <input
+                    type="file"
+                    id="editProfilePic"
+                    accept="image/*"
+                    onChange={(e) => setNewEditedProfilePicFile(e.target.files ? e.target.files[0] : null)}
+                    className="shadow appearance-none border rounded w-full py-2 px-3 text-dark leading-tight focus:outline-none focus:shadow-outline"
+                  />
+                  {editedProfileDetails.profilePicUrl && !newEditedProfilePicFile && (
+                    <p className="text-sm text-gray-600 mt-1">Current: <a href={editedProfileDetails.profilePicUrl} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">View</a></p>
+                  )}
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="submit"
+                    className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                    disabled={addingProfile}
+                  >
+                    {addingProfile ? 'Saving...' : 'Save Changes'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCancelEdit}
+                    className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+              {error && <p className="text-red-500 mb-4">{error}</p>}
+            </form>
+          </div>
+        )}
         {/* Left Column: Add New Profile Form */}
         <div className="flex-1">
           <div className="mb-8">
@@ -257,13 +429,18 @@ const ProfileManagementPage = () => {
                     ))}
                   </select>
                 </div>
-                <input
-                  type="text"
-                  placeholder="Platform (e.g., Instagram)"
+                <select
+                  id="platform"
                   value={newProfile.platform}
                   onChange={(e) => setNewProfile({ ...newProfile, platform: e.target.value })}
-                  className="shadow appearance-none border rounded w-full py-2 px-3 text-dark leading-tight focus:outline-none focus:shadow-outline placeholder-gray-500"
-                />
+                  className="shadow appearance-none border rounded w-full py-2 px-3 text-dark leading-tight focus:outline-none focus:shadow-outline"
+                >
+                  <option value="">Select Platform</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="tiktok">TikTok</option>
+                </select>
                 <input
                   type="text"
                   placeholder="Username"
@@ -368,12 +545,20 @@ const ProfileManagementPage = () => {
               <td className="py-2 px-4 border-b w-1/8">{new Date(profile.createdAt).toLocaleDateString()}</td>
               <td className="py-2 px-4 border-b w-1/8">
                 {(currentUser.role === 'admin' || currentUser.role === 'superadmin') && (
-                  <button
-                    onClick={() => handleDeleteProfile(profile.id)}
-                    className="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded-full text-xs"
-                  >
-                    Delete
-                  </button>
+                  <>
+                    <button
+                      onClick={() => handleEditClick(profile)} // Assuming handleEditClick function will be created
+                      className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-1 px-2 rounded-full text-xs mr-2"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => handleDeleteProfile(profile.id)}
+                      className="bg-red-500 hover:bg-red-700 text-white font-bold py-1 px-2 rounded-full text-xs"
+                    >
+                      Delete
+                    </button>
+                  </>
                 )}
               </td>
             </tr>
