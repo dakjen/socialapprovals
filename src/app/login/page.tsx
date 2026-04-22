@@ -28,8 +28,8 @@ export default function Home() {
         // If login is successful, redirect to the portal
         router.push('/portal');
       }
-    } catch (err: any) {
-      setError(err.message || 'An unexpected error occurred during login.');
+    } catch (err) {
+      setError((err as Error).message || 'An unexpected error occurred during login.');
       console.error('Unexpected login error:', err);
     }
   };

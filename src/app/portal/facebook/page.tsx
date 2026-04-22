@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useSession } from 'next-auth/react';
 import PostPreview from '../PostPreview';
 
@@ -37,9 +38,9 @@ const FacebookPage = () => {
         const data = await response.json();
         console.log('fetchPosts data:', data);
         setPosts(data.posts);
-      } catch (err: any) {
+      } catch (err) {
         console.error('Error in fetchPosts:', err);
-        setError(err.message);
+        setError((err as Error).message);
       } finally {
         console.log('fetchPosts finished');
         setLoading(false);
@@ -67,8 +68,8 @@ const FacebookPage = () => {
           throw new Error('Failed to delete post');
         }
         setPosts(posts.filter((post) => post.id !== postId));
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err) {
+        setError((err as Error).message);
       }
     }
   };
@@ -97,7 +98,7 @@ const FacebookPage = () => {
             >
               <div className="flex items-center gap-4">
                 {post.profile.profilePicUrl ? (
-                  <img src={post.profile.profilePicUrl} alt={post.profile.username} className="w-12 h-12 rounded-full" />
+                  <Image src={post.profile.profilePicUrl} alt={post.profile.username} width={48} height={48} className="w-12 h-12 rounded-full" />
                 ) : (
                   <div className="w-12 h-12 rounded-full bg-gray-300"></div>
                 )}

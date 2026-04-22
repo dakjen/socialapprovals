@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 
 const PostPreview = ({ images, caption, username, date, profilePicUrl }: { images: string[], caption: string, username: string, date: string, profilePicUrl: string }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -31,7 +32,7 @@ const PostPreview = ({ images, caption, username, date, profilePicUrl }: { image
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b">
         <div className="flex items-center">
-          <img src={profilePicUrl} alt="Profile" className="w-8 h-8 rounded-full mr-3 object-cover" />
+          <Image src={profilePicUrl} alt="Profile" width={32} height={32} className="w-8 h-8 rounded-full mr-3 object-cover" />
           <p className="font-bold text-[#000000]">{username}</p>
         </div>
         <button className="text-2xl font-bold">&hellip;</button>
@@ -46,7 +47,7 @@ const PostPreview = ({ images, caption, username, date, profilePicUrl }: { image
         >
           {images.map((src, index) => (
             <div key={index} className="flex-shrink-0 w-full relative pt-[125%]" style={{ scrollSnapAlign: 'center' }}> {/* 1350/1080 = 1.25 = 125% */}
-              <img src={src} alt={`Preview ${index + 1}`} className="absolute top-0 left-0 w-full h-full object-cover" />
+              <Image src={src} alt={`Preview ${index + 1}`} fill className="object-cover" />
             </div>
           ))}
         </div>

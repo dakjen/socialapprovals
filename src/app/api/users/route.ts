@@ -9,6 +9,7 @@ export async function GET() {
   try {
     const allUsers = await db.select().from(users);
     // Do not return passwordHash to the client
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const safeUsers = allUsers.map(({ passwordHash, ...rest }) => rest);
     return NextResponse.json(safeUsers, { status: 200 });
   } catch (error) {
@@ -53,6 +54,7 @@ export async function POST(req: Request) {
 
     console.log('API: New user created:', newUser[0]); // Log successful creation
     // Do not return passwordHash to the client
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { passwordHash, ...rest } = newUser[0];
     return NextResponse.json(rest, { status: 201 });
 

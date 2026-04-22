@@ -42,8 +42,8 @@ const UserManagementPage = () => {
       }
       const data: User[] = await response.json();
       setUsers(data);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     } finally {
       setLoading(false);
     }
@@ -61,8 +61,8 @@ const UserManagementPage = () => {
       }
       const data = await response.json();
       setAccessRequests(data.requests);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     }
   }, [currentUser]); // Depend on currentUser to re-fetch when it loads
 
@@ -102,8 +102,8 @@ const UserManagementPage = () => {
       // User added successfully, re-fetch the list
       await fetchUsers();
       setNewUser({ name: '', email: '', password: '', role: 'user' }); // Clear form fields and reset role
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     } finally {
       setAddingUser(false);
     }
@@ -127,8 +127,8 @@ const UserManagementPage = () => {
 
       // User deleted successfully, re-fetch the list
       await fetchUsers();
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     } finally {
       setDeletingUser(null);
     }
@@ -153,8 +153,8 @@ const UserManagementPage = () => {
 
       // Role updated successfully, re-fetch the list
       await fetchUsers();
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     } finally {
       setEditingRole(null);
     }
@@ -180,8 +180,8 @@ const UserManagementPage = () => {
       await fetchAccessRequests(); // Re-fetch requests
       await fetchUsers(); // Re-fetch users to show updated role
       refetchUser(); // Re-fetch current user's role in case it was changed
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     }
   };
 
@@ -203,8 +203,8 @@ const UserManagementPage = () => {
 
       alert(`Request ${requestId} rejected.`);
       await fetchAccessRequests(); // Re-fetch requests
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     }
   };
 

@@ -15,7 +15,7 @@ async function main() {
       });
       console.log(`Inserted platform: ${platform}`);
     } catch (error) {
-      // @ts-ignore
+      // @ts-expect-error Drizzle unique constraint error
       if (error.code === '23505') { // Unique violation
         console.log(`Platform already exists: ${platform}`);
       } else {

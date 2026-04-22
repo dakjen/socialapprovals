@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import PostPreview from '../../PostPreview';
 
 interface SocialProfile {
@@ -12,6 +13,7 @@ interface SocialProfile {
 }
 
 // Define a local PostData interface
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 interface PostData {
   profileId: string;
   caption: string;
@@ -48,8 +50,8 @@ const NewInstagramPostPage = () => {
       if (data.length > 0) {
         setSelectedProfileId(String(data[0].id)); // Select first profile by default
       }
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     } finally {
       setFetchingProfiles(false);
     }
@@ -127,9 +129,9 @@ const NewInstagramPostPage = () => {
 
         const data = await uploadResponse.json();
         uploadedImageUrls = data.imageUrls;
-      } catch (uploadError: any) {
+      } catch (uploadError) {
         console.error('Image upload error:', uploadError);
-        setError(uploadError.message);
+        setError((uploadError as Error).message);
         setLoading(false);
         return;
       }
@@ -168,7 +170,7 @@ const NewInstagramPostPage = () => {
             {imagePreviews.length > 0 ? (
               <div className="h-full w-full">
                 <div className="relative">
-                  <img src={imagePreviews[currentImageIndex]} alt="Preview" className="max-h-64 w-full object-contain rounded-lg" />
+                  <Image src={imagePreviews[currentImageIndex]} alt="Preview" width={500} height={256} className="rounded-lg w-full h-auto object-contain" />
                   {imagePreviews.length > 1 && (
                     <>
                       <button
@@ -188,10 +190,12 @@ const NewInstagramPostPage = () => {
                 </div>
                 <div className="flex gap-2 mt-4 overflow-x-auto">
                   {imagePreviews.map((src, index) => (
-                    <img
+                    <Image
                       key={index}
                       src={src}
                       alt={`Thumbnail ${index + 1}`}
+                      width={80}
+                      height={80}
                       className={`h-20 w-20 object-cover rounded-lg cursor-pointer ${
                         index === currentImageIndex ? 'border-2 border-[#740403]' : ''
                       }`}

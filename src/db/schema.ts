@@ -33,10 +33,12 @@ export const posts = pgTable('posts', {
 });
 
 // Define relations
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const usersRelations = relations(users, ({ many }) => ({
   profiles: many(profiles),
 }));
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const profilesRelations = relations(profiles, ({ one, many }) => ({
   user: one(users, {
     fields: [profiles.userId],

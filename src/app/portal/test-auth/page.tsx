@@ -3,8 +3,8 @@
 import React, { useState, useEffect } from 'react';
 
 const TestAuthPage = () => {
-  const [session, setSession] = useState(null);
-  const [error, setError] = useState(null);
+  const [session, setSession] = useState<unknown>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchSession = async () => {
@@ -15,8 +15,8 @@ const TestAuthPage = () => {
         }
         const data = await response.json();
         setSession(data.session);
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err) {
+        setError((err as Error).message);
       }
     };
 
@@ -27,7 +27,7 @@ const TestAuthPage = () => {
     <div>
       <h1 className="text-2xl font-bold">Test Auth Page</h1>
       {error && <p className="text-red-500">{error}</p>}
-      {session && <pre>{JSON.stringify(session, null, 2)}</pre>}
+      {session != null && <pre>{JSON.stringify(session, null, 2)}</pre>}
     </div>
   );
 };

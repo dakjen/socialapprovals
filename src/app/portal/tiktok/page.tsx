@@ -38,9 +38,9 @@ const TikTokPage = () => {
         const data = await response.json();
         console.log('fetchPosts data:', data);
         setPosts(data.posts);
-      } catch (err: any) {
+      } catch (err) {
         console.error('Error in fetchPosts:', err);
-        setError(err.message);
+        setError((err as Error).message);
       } finally {
         console.log('fetchPosts finished');
         setLoading(false);
@@ -68,8 +68,8 @@ const TikTokPage = () => {
           throw new Error('Failed to delete post');
         }
         setPosts(posts.filter((post) => post.id !== postId));
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err) {
+        setError((err as Error).message);
       }
     }
   };

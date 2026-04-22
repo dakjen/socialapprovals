@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import PostPreview from '../../PostPreview';
 
 interface PostData {
@@ -13,10 +13,14 @@ interface PostData {
   profilePicUrl: string; // Added this line
 }
 
+interface User {
+  id: number;
+  name: string;
+}
+
 // New inner component to handle client-side logic
 const ApprovePostContent = () => {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [postData, setPostData] = useState<PostData | null>(null);
   const [approvers, setApprovers] = useState<{ id: string; name: string }[]>([]);
   const [selectedApprover, setSelectedApprover] = useState<string>('');
@@ -39,12 +43,12 @@ const ApprovePostContent = () => {
         if (!response.ok) {
           throw new Error('Failed to fetch approvers');
         }
-        const data = await response.json();
-        setApprovers(data.map((user: any) => ({ id: String(user.id), name: user.name })));
+        const data: User[] = await response.json();
+        setApprovers(data.map((user) => ({ id: String(user.id), name: user.name })));
         if (data.length > 0) {
           setSelectedApprover(String(data[0].id));
         }
-      } catch (err: any) {
+      } catch (err) {
         console.error('Error fetching approvers:', err);
         setError('Failed to load approvers.');
       }
@@ -84,9 +88,9 @@ const ApprovePostContent = () => {
       }
 
       router.push('/portal/instagram');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Error sending post for approval:', err);
-      setError(err.message || 'An unknown error occurred');
+      setError((err as Error).message || 'An unknown error occurred');
     } finally {
       setLoading(false);
     }

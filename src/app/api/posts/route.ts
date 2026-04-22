@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 import { db } from '@/db';
 import { posts, profiles, users } from '@/db/schema'; // Import profiles table and users
 import { eq } from 'drizzle-orm';
-import { put } from '@vercel/blob';
 
 export async function GET() {
   console.log('API /api/posts GET handler started');

@@ -29,6 +29,7 @@ export const parseForm = async (req: Request) => {
   });
 
   return new Promise<{ fields: formidable.Fields; files: formidable.Files }>((resolve, reject) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     form.parse(req as any, (err, fields, files) => { // req needs to be cast to any for formidable
       if (err) {
         console.error('Error parsing form:', err);

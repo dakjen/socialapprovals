@@ -39,8 +39,8 @@ const Register = () => {
       setPassword('');
       // Optionally redirect to login page after successful registration
       // router.push('/login');
-    } catch (err: any) {
-      setError(err.message || 'An unknown error occurred during registration');
+    } catch (err) {
+      setError((err as Error).message || 'An unknown error occurred during registration');
     } finally {
       setLoading(false);
     }

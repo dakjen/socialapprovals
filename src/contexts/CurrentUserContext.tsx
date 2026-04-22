@@ -38,9 +38,9 @@ export const CurrentUserProvider = ({ children }: { children: ReactNode }) => {
       }
       const data: User = await response.json();
       setUser(data);
-    } catch (err: any) {
+    } catch (err) {
       console.error('Error fetching current user:', err);
-      setError(err.message || 'An unknown error occurred while fetching user data.');
+      setError((err as Error).message || 'An unknown error occurred while fetching user data.');
       setUser(null); // Clear user if fetching fails
     } finally {
       setLoading(false);

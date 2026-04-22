@@ -8,7 +8,7 @@ import { CurrentUserProvider, useCurrentUser } from '../../contexts/CurrentUserC
 
 const PortalLayoutContent = ({ children }: { children: React.ReactNode }) => { // Renamed for clarity
   const router = useRouter();
-  const { user, loading, error } = useCurrentUser(); // Use the context
+  const { user, loading } = useCurrentUser(); // Use the context
 
   const handleLogout = () => {
     router.push('/login');

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from 'react';
+import Image from 'next/image';
 import { useCurrentUser } from '../../../contexts/CurrentUserContext'; // Import useCurrentUser
 
 interface User {
@@ -75,8 +76,8 @@ const ProfileManagementPage = () => {
       }));
 
       setProfiles(profilesWithDetails);
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     } finally {
       setLoadingProfiles(false);
     }
@@ -108,8 +109,8 @@ const ProfileManagementPage = () => {
       if (data.length > 0) {
         setSelectedClientId(String(data[0].id)); // Select first client by default
       }
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     } finally {
       setLoadingClients(false);
     }
@@ -153,8 +154,8 @@ const ProfileManagementPage = () => {
       setNewProfile({ platform: '', username: '' }); // Clear form fields
       setNewProfilePicFile(null); // Clear selected file
       // setSelectedClientId(''); // Maybe reset to first client or empty
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     } finally {
       setAddingProfile(false);
     }
@@ -191,8 +192,8 @@ const ProfileManagementPage = () => {
       await fetchClients(); // Re-fetch client list
       setNewClient({ name: '', company: '', industry: '' }); // Clear form fields
       // setSelectedClientId(''); // If new client is added, perhaps pre-select it in profile form
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError((err as Error).message);
     } finally {
       setAddingClient(false);
     }
@@ -212,8 +213,8 @@ const ProfileManagementPage = () => {
         }
 
         await fetchProfiles(); // Re-fetch list to update UI
-      } catch (err: any) {
-        setError(err.message);
+      } catch (err) {
+        setError((err as Error).message);
       }
     }
   };

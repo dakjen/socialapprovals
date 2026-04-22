@@ -1,12 +1,6 @@
 import { put } from '@vercel/blob';
 import { NextResponse } from 'next/server';
 
-export const config = {
-  api: {
-    bodyParser: false, // Disable body parser for file uploads
-  },
-};
-
 export async function POST(request: Request): Promise<NextResponse> {
   try {
     const formData = await request.formData();
@@ -31,8 +25,8 @@ export async function POST(request: Request): Promise<NextResponse> {
     }
 
     return NextResponse.json({ imageUrls }, { status: 200 });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error uploading temporary images:', error);
-    return NextResponse.json({ error: error.message || 'Failed to upload temporary images' }, { status: 500 });
+    return NextResponse.json({ error: (error as Error).message || 'Failed to upload temporary images' }, { status: 500 });
   }
 }
